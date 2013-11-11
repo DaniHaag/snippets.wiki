@@ -2,4 +2,4 @@
 * [[Excel]]
 * [[Commandline]]
 
-https://github.com/DaniHaag/snippets/wiki/_Sidebar/_edit
+[edit Sidebar]( https://github.com/DaniHaag/snippets/wiki/_Sidebar/_edit)
