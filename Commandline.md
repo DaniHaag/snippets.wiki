@@ -12,7 +12,7 @@ for /f %i in ('dir /b/a:d *Build') do pushd . && cd %i & mvn clean install & pop
 ```
 * build maven projects from Directory list
 ```
-for /d %i in (dirA dibb) do pushd . && cd %i & mvn clean install & popd
+for /d %i in (dirA dirB) do pushd . && cd %i & mvn clean install & popd
 ```
 ### export smart card certificates in WIN7.
 
