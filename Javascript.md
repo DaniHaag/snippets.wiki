@@ -1,7 +1,7 @@
 Javascript snippets
 -------------------
 
-* encode unsafe text to be displaeyed as HTML
+* encode unsafe text for safe display in HTML
 ```javascript
 var unsafeText ="<p>test</p>"
 var div = document.createElement("div")
