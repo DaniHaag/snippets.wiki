@@ -1,5 +1,10 @@
 # Windows Commandline
 
+* start windows control panels from run or console:
+
+http://ss64.com/nt/run.html
+http://pcsupport.about.com/od/tipstricks/a/control-panel-command-line.htm
+
 * recursively delete all files and folders
 ```
 for /f %i in ('dir /s/a/b .*') do del %i /q/s
