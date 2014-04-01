@@ -2,7 +2,8 @@
 
 * start with `jjs -cp ... - scripting`
 * in scripting mode everything in back quote (>>alt<< + 096) will be executed on the command line
-* nashorn scripting files started with `#!` http://docs.oracle.com/javase/8/docs/technotes/guides/scripting/nashorn/shell.html
+* nashorn scripting files started with `#!` [Oracle Docu](http://docs.oracle.com/javase/8/docs/technotes/guides/scripting/nashorn/shell.html)
+* extensions to ECMA [Oracle Documentation](https://wiki.openjdk.java.net/display/Nashorn/Nashorn+extensions)
 
 
 ## Java Classloaders
