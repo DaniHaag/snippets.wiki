@@ -1,0 +1,14 @@
+h2. Nashorn scripting
+
+* start with `jjs -cp ... - scripting`
+* in scripting mode everything in back quote (>>alt<< + 096) will be executed on the command line
+* nashorn scripting files started with `#!` http://docs.oracle.com/javase/8/docs/technotes/guides/scripting/nashorn/shell.html
+
+
+h2. Java Classloaders
+
+* You can only get resources by using a class in the same classloader `com.Main.class.getResource('/com/Main.class');` returns the resource
+
+* general purpos class loaders seem not to be available
+* `java.lang.Thread.currentThread().getContextClassLoader().findResource("/com/Main.class")` returns null
+ * `java.lang.ClassLoader.getSystemClassLoader().getResource("/com/Main.class")` retruns null
