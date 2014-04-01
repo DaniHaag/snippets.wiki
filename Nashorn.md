@@ -11,4 +11,7 @@ h2. Java Classloaders
 
 * general purpos class loaders seem not to be available
 * `java.lang.Thread.currentThread().getContextClassLoader().findResource("/com/Main.class")` returns null
- * `java.lang.ClassLoader.getSystemClassLoader().getResource("/com/Main.class")` retruns null
+* `java.lang.ClassLoader.getSystemClassLoader().getResource("/com/Main.class")` retruns null
+
+h2. Nashorn tooling
+* [Avatar.js](https://avatar-js.java.net/) Node API and lightwight MVC Framework? for Nashorn. should run all major frameworks for node including grunt
