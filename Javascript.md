@@ -1,6 +1,11 @@
 Javascript snippets
 -------------------
 
+* javascript tutorial
+
+** interactive tutorial http://www.codecademy.com/tracks/javascript
+** glossary for tutorial http://www.codecademy.com/glossary/javascript
+
 * encode unsafe text for safe display in HTML
 ```javascript
 var unsafeText ="<p>test</p>"
