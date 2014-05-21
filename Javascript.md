@@ -1,12 +1,12 @@
 Javascript snippets
 -------------------
 
-* javascript tutorial
+### javascript tutorial
 
     * interactive tutorial http://www.codecademy.com/tracks/javascript
     * glossary for tutorial http://www.codecademy.com/glossary/javascript
 
-* encode unsafe text for safe display in HTML
+### encode unsafe text for safe display in HTML
 ```javascript
 var unsafeText ="<p>test</p>"
 var div = document.createElement("div")
@@ -14,7 +14,7 @@ div.textContent = unsafeText;
 var htmlEncodedString = div.innerHTML;
 ```
 
-* wrap all postmessage calls on the window.
+### wrap all postmessage calls on the window.
 ```javascript
 var win = window;
 win.onmessage = function(){console.debug("afterPost",arguments)};
@@ -26,7 +26,24 @@ win.postMessage = function(){
 win.postMessage("foobar","*");
 ```
 
-* simple json templatimg. In this case it creates browser configurations for selenium grid
+### poor mans console.
+
+this will append text to the console, if opening up the console is not an option
+```javascript
+function dbg(msg) {
+    if (_debug) {
+        var el = document.getElementById("console") ;
+        if (!el) {
+            el = document.createElement("div");
+            el.id = "console";
+            document.body.appendChild(el);
+        }
+        el.innerHTML += msg + "<br />";
+    }
+}
+```
+
+### simple json templatimg. In this case it creates browser configurations for selenium grid
 ```javascript
 var controller = {
     templates : {
