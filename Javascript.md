@@ -167,3 +167,10 @@ var controller = {
 };
 JSON.stringify(controller.applyTemplates());
 ```
+
+
+## Special use
+### get list of aut in console for excel´
+```javascript
+var nodes = $$("#ovaAuthsList > table table table > tbody > tr");for(var index in nodes){var node = nodes.item(index);if(node.childNodes.length>4){console.debug($(":nth-child(1)",node).innerText,";",$(":nth-child(2)",node).innerText,";",$(":nth-child(3)",node).innerText,";",$(":nth-child(5)",node).innerText,";",$(":nth-child(6)",node).innerText,";")}}
+```
