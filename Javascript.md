@@ -169,8 +169,8 @@ JSON.stringify(controller.applyTemplates());
 ```
 
 
-## Special use
-### get list of authors in console for excel´
+## Scribble / Single purpose
+### get list of authors in console for excel
 ```javascript
-for(var index in nodes){var node = nodes.item(index);if(node.childNodes.length>4){console.debug($x("ancestor::table//b",nodes.item(2))[8].innerText,";","ancestor::table//b",nodes.item(2))[7].innerText,";","ancestor::table//b",nodes.item(2))[6].innerText,";",$(":nth-child(1)",node).innerText,";",$(":nth-child(2)",node).innerText,";",$(":nth-child(3)",node).innerText,";",$(":nth-child(5)",node).innerText,";",$(":nth-child(6)",node).innerText,";")}}
+var nodes = $$("#ovaAuthsList > table table table > tbody > tr");for(var index in nodes){var node = nodes.item(index);if(node.childNodes.length>4){console.debug($x("ancestor::table//b",nodes.item(node))[7].innerText,";",$x("ancestor::table//b",nodes.item(node))[6].innerText,";",$x("ancestor::table//b",nodes.item(node))[8].innerText,";",$(":nth-child(1)",node).innerText,";",$(":nth-child(2)",node).innerText,";",$(":nth-child(3)",node).innerText,";",$(":nth-child(5)",node).innerText,";",$(":nth-child(6)",node).innerText,";")}}
 ```
