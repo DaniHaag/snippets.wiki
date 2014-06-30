@@ -33,6 +33,8 @@ Public Function Reverse(Text As String)
     Reverse = StrReverse(Text)
 End Function
 ```
+* use Regex
+http://stackoverflow.com/questions/4556910/how-do-i-get-regex-support-in-excel-via-a-function-or-custom-function
 
 * calculate how many times the prime is in number (Primfaktorzerlegung)
 ```VB.net
