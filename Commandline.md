@@ -18,6 +18,13 @@ for /f %i in ('dir /b/a:d *Build') do pushd . && cd %i & mvn clean install & pop
 ```
 for /d %i in (dirA dirB) do pushd . && cd %i & mvn clean install & popd
 ```
+
+* poor mans cron/AT every x seconds (kill ie every second)
+``` 
+for /L %i in (0,1,100) do ping 192.168.1.1 -w 1000 -n 1 > nul && taskkill /f iexplore.exe
+```
+
+
 ### export smart card certificates in WIN7.
 
 1. open mmc.exe
