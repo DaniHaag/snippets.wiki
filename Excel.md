@@ -75,8 +75,30 @@ End Function
     * Reference another Cell by name (INDEX, INDIRECT, OFFSET) 
     * Count rows and Columns with rounddown and mod
       
-* Make an list in an array with 5 columns 
-  `OFFSET(Sheet1!$A$1;Rounddown((ROW(A1)-1)/5);MOD(COLUMN(a1)-1;5))`
+* transform a list into an array with 5 columns 
+  `=OFFSET($A$1;(ROW(A1)-1)*5+MOD(COLUMN(A1)-1;5);)`
+  will transform the follwing list
+
+|1.1|
+| --- | 
+|1.2|
+|1.3|
+|1.4|
+|1.5|
+|2.1|
+|2.2|
+|2.3|
+|2.4|
+|2.5|
+
+to 
+
+| 1.1 | 1.2 | 1.3 | 1.4 | 1.5 |
+| --- | --- | --- | --- | --- |
+| 2.1 | 2.2 | 2.3 | 2.4 | 2.5 |
+
+* transform a table into a list (reverses the upper function)
+`=OFFSET($A$1;MOD(ROW(A1)-1;5);MOD(ROW(A1)-1;5))`
 
 ###  ArrayFunctions
 
