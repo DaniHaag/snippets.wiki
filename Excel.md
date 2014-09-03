@@ -70,6 +70,14 @@ Function IsBold(rCell As Range)
 End Function
 ```
 
+### List to Array
+* Basics
+    * Reference another Cell by name (INDEX, INDIRECT, OFFSET) 
+    * Count rows and Columns with rounddown and mod
+      
+* Make an list in an array with 5 columns 
+  `OFFSET(Sheet1!$A$1;Rounddown((ROW(A1)-1)/5);MOD(COLUMN(a1)-1;5))`
+
 ###  ArrayFunctions
 
 [http://www.cpearson.com/excel/ArrayFormulas.aspx]
