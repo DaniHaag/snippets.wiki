@@ -70,15 +70,13 @@ Function IsBold(rCell As Range)
 End Function
 ```
 
-### List to Array
-* Basics
-    * Reference another Cell by name (INDEX, INDIRECT, OFFSET) 
-    * Count rows and Columns with rounddown and mod
-      
-* transform a list into an array with 5 columns 
-  `=OFFSET($A$1;(ROW(A1)-1)*5+MOD(COLUMN(A1)-1;5);)`
-  will transform the follwing list
+### List to Table
 
+How to convert a list to a table
+
+<table><tr><td>
+<table class="tg">
+</table>
 |1.1|
 | --- | 
 |1.2|
@@ -91,14 +89,24 @@ End Function
 |2.4|
 |2.5|
 
-to 
+</td><td> <=></td><td>
 
 | 1.1 | 1.2 | 1.3 | 1.4 | 1.5 |
 | --- | --- | --- | --- | --- |
 | 2.1 | 2.2 | 2.3 | 2.4 | 2.5 |
 
+</td></tr></table>
+
+* Basics
+    * Reference another Cell by name (INDEX, INDIRECT, OFFSET) 
+    * Count rows and Columns with rounddown and mod
+      
+* transform a list into a table (e.g. with 5 columns )
+  `=OFFSET($A$1;(ROW(A1)-1)*5+MOD(COLUMN(A1)-1;5);)`
+  will transform the list above to the table 
 * transform a table into a list (reverses the upper function)
 `=OFFSET($A$1;MOD(ROW(A1)-1;5);MOD(ROW(A1)-1;5))`
+  will transform the table above to the list
 
 ###  ArrayFunctions
 
