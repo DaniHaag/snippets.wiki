@@ -1,4 +1,4 @@
-``` graphviz
+``` GraphViz
 digraph graphname {
 overlap=false;
 layout="dot";
