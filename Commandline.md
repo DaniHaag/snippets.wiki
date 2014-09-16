@@ -36,3 +36,10 @@ for /L %i in (0,1,100) do ping 192.168.1.1 -w 1000 -n 1 > nul || taskkill /f /im
 7. all tasks > export
 8. enter path where to store file to 
 9. ok
+
+
+### powershell
+
+open a tcp port in powershell (returns if successful fails if not successfull)
+(New-Object System.Net.Sockets.TcpClient).Connect(<remote server>, <port>)
+e.g. (New-Object System.Net.Sockets.TcpClient).Connect("127.0.0.1", 80)
