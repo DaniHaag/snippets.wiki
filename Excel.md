@@ -70,6 +70,16 @@ Function IsBold(rCell As Range)
 End Function
 ```
 
+### Map Text to numbers
+
+If you have a text like a priority ("l", "m", "h") and want to give the a weight or a score you can use the formula below. With this you can either do calculations or more natural ordering or conditional formatting wit data ranges.
+
+| function | description
+| --- | ---
+| =IFERROR(HLOOKUP(A1; {"L","M","H";0,0.5,1};2;0);"") | in this function you check in cell a1 for the existence of the values l, m, or h. If one of these values is found it will return the defined numerical value 0,0.5 or 1. If it can not find the value it just returns an empty string.  
+| =IFERROR(HLOOKUP(A1; A2:C3;2;0);"")  | same as above but better suited for more dynamic lists
+
+
 ### List to Table
 
 How to convert a list to a table
