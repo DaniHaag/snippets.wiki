@@ -5,22 +5,22 @@ http://ss64.com/nt/run.html
 http://pcsupport.about.com/od/tipstricks/a/control-panel-command-line.htm  
 
 * recursively delete all files and folders
-```
+```cmd 
 for /f %i in ('dir /s/a/b .*') do del %i /q/s
 for /f %i in ('dir /s/a/b .*') do rmdir %i /q/s
 ```
 
 * build all maven projects in a sub directory called ...Build
-```
+```cmd 
 for /f %i in ('dir /b/a:d *Build') do pushd . && cd %i & mvn clean install & popd
 ```
 * build maven projects from Directory list
-```
+```cmd 
 for /d %i in (dirA dirB) do pushd . && cd %i & mvn clean install & popd
 ```
 
 * poor mans cron/AT every x seconds (kill ie every second)
-``` 
+```cmd 
 for /L %i in (0,1,100) do ping 192.168.1.1 -w 1000 -n 1 > nul || taskkill /f /im "iexplore.exe"
 ```
 
@@ -42,9 +42,11 @@ for /L %i in (0,1,100) do ping 192.168.1.1 -w 1000 -n 1 > nul || taskkill /f /im
 
 open a tcp port in powershell (returns if successful fails if not successfull)
 
-```(New-Object System.Net.Sockets.TcpClient).Connect(<remote server>, <port>)```
+```powershell
+(New-Object System.Net.Sockets.TcpClient).Connect('<remote server>', <port>)
+```
 
-e.g. ```(New-Object System.Net.Sockets.TcpClient).Connect("127.0.0.1", 80)```
+e.g. `(New-Object System.Net.Sockets.TcpClient).Connect("127.0.0.1", 80)`
 
 wget alternative on powershell. (download a file to the local filesystem)
 
