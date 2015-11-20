@@ -52,4 +52,5 @@ wget alternative on powershell. (download a file to the local filesystem)
 
 ```powershell
 (new-object System.Net.WebClient).DownloadFile( '<url>', '<path>')
+(new-object System.Net.WebClient).DownloadFile( 'http://localhost:8080/test.html', 'c:\test.html')
 ```
