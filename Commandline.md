@@ -24,7 +24,10 @@ for /d %i in (dirA dirB) do pushd . && cd %i & mvn clean install & popd
 for /L %i in (0,1,100) do ping 192.168.1.1 -w 1000 -n 1 > nul || taskkill /f /im "iexplore.exe"
 ```
 
-
+* poor mans print a whole directory with pdf
+```cmd 
+for /f %i in ('dir /o:n /b *.pdf') do "C:\Program Files (x86)\Adobe\Reader 11.0\Reader\AcroRd32.exe" /t "%~fi" && sleep 10
+```
 ### export smart card certificates in WIN7.
 
 1. open mmc.exe
