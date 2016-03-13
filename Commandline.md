@@ -28,6 +28,13 @@ for /L %i in (0,1,100) do ping 192.168.1.1 -w 1000 -n 1 > nul || taskkill /f /im
 ```cmd 
 for /f %i in ('dir /o:n /b *.pdf') do "C:\Program Files (x86)\Adobe\Reader 11.0\Reader\AcroRd32.exe" /t "%~fi" && sleep 10
 ```
+
+* poor mans network scanner
+```cmd 
+for /l %i in (1,1,255) do echo off &&  ping -n 1 192.168.0.%i > null && echo  192.168.0.%i
+```
+
+
 ### export smart card certificates in WIN7.
 
 1. open mmc.exe
