@@ -19,17 +19,17 @@ for /f %i in ('dir /b/a:d *Build') do pushd . && cd %i & mvn clean install & pop
 for /d %i in (dirA dirB) do pushd . && cd %i & mvn clean install & popd
 ```
 
-* poor mans cron/AT every x seconds (kill ie every second)
+* poor man's cron/AT every x seconds (kill ie every second)
 ```cmd 
 for /L %i in (0,1,100) do ping 192.168.1.1 -w 1000 -n 1 > nul || taskkill /f /im "iexplore.exe"
 ```
 
-* poor mans print a whole directory with pdf
+* poor man's print a whole directory with pdf
 ```cmd 
 for /f %i in ('dir /o:n /b *.pdf') do "C:\Program Files (x86)\Adobe\Reader 11.0\Reader\AcroRd32.exe" /t "%~fi" && sleep 10
 ```
 
-* poor mans network scanner
+* poor man's network scanner
 ```cmd 
 for /l %i in (1,1,255) do echo off &&  ping -n 1 192.168.0.%i > null && echo  192.168.0.%i
 ```
