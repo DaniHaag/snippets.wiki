@@ -32,3 +32,4 @@ structF8 [label="{ {  <I980> Carsteb\nhallo| <I979> Biggi\nhallo} | <F111> oo 11
 }
 
 ```
+visualization e.g. in https://mdaines.github.io/viz.js/
