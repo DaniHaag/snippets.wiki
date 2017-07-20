@@ -168,6 +168,18 @@ var controller = {
 JSON.stringify(controller.applyTemplates());
 ```
 
+# Confluence open all external urls in new tab
+```javascript
+AJS.$("#content .wiki-content a").filter(function (idx, el) {
+    var $el = AJS.$(el);
+    console.debug(idx, $el.parents(".toc-indentation").get(0));
+    return !$el.parents(".toc-indentation").get(0);
+}).each(function (idx, el) {
+    var $el = AJS.$(el);
+    window.open($el.attr('href'), "_blank");
+    console.debug(arguments);
+})
+```
 
 ## Scribble / Single purpose
 ### get list of authors in console for excel
