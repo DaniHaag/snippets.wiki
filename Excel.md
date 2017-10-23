@@ -85,19 +85,17 @@ If you have a text like a priority ("l", "m", "h") and want to give the a weight
 How to convert a list to a table
 
 <table><tr><td>
-<table class="tg">
-</table>
-| 1.1 | |
-| --- | |
-| 1.2 | | 
-| 1.3 | |
-| 1.4 | |
-| 1.5 | |
-| 2.1 | |
-| 2.2 | |
-| 2.3 | |
-| 2.4 | |
-| 2.5 | |
+| 1.1 | a |
+| --- | a |
+| 1.2 | a | 
+| 1.3 | a |
+| 1.4 | a |
+| 1.5 | a |
+| 2.1 | a |
+| 2.2 | a |
+| 2.3 | a |
+| 2.4 | a |
+| 2.5 | a |
 
 </td><td> <=></td><td>
 
@@ -115,7 +113,7 @@ How to convert a list to a table
   `=OFFSET($A$1;(ROW(A1)-1)*5+MOD(COLUMN(A1)-1;5);)`
   will transform the list above to the table 
 * transform a table into a list (reverses the upper function)
-`=OFFSET($A$1;MOD(ROW(A1)-1;5);MOD(ROW(A1)-1;5))`
+`==OFFSET($A$1,ROUNDDOWN((ROW(A1)-1)/5,0),MOD(ROW(A1)-1,5))`
   will transform the table above to the list
 
 ###  ArrayFunctions
