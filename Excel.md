@@ -86,7 +86,6 @@ How to convert a list to a table
 
 <table><tr><td>
 | 1.1 | a |
-| --- | a |
 | 1.2 | a | 
 | 1.3 | a |
 | 1.4 | a |
