@@ -85,16 +85,17 @@ If you have a text like a priority ("l", "m", "h") and want to give the a weight
 How to convert a list to a table
 
 <table><tr><td>
-| 1.1 | a |
-| 1.2 | a | 
-| 1.3 | a |
-| 1.4 | a |
-| 1.5 | a |
-| 2.1 | a |
-| 2.2 | a |
-| 2.3 | a |
-| 2.4 | a |
-| 2.5 | a |
+| 1.1 | 
+| --- | 
+| 1.2 |  
+| 1.3 | 
+| 1.4 | 
+| 1.5 | 
+| 2.1 | 
+| 2.2 | 
+| 2.3 | 
+| 2.4 | 
+| 2.5 | 
 
 </td><td> <=></td><td>
 
