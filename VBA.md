@@ -133,8 +133,10 @@ How to convert a list to a table
 Word snippets
 --------------
 
-h3. set background for revisions
-color codes all revisions in a certain background color blue in this case
+### set background for revisions
+color codes all revisions in a certain background color as long as they are actively tracked with Track changes. 
+The background color is blue in this case. 
+
 ```VB.net
 Sub markBlue()
     Dim color As Long, oldTrack As Boolean, oRevision As Revision
