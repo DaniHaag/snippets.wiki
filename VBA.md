@@ -83,7 +83,9 @@ If you have a text like a priority ("l", "m", "h") and want to give the a weight
 | =IFERROR(HLOOKUP(A1; A2:C3;2;0);"")  | same as above but better suited for more dynamic lists
 
 ### lookup like vlookup for values left from search field
-=INDEX($A$22:$A$27;MATCH(D22;$D$22:$D$27;0))
+=INDEX(<viewMatrix>;MATCH(<searchText>;<searchMatrix>;0))
+=INDEX($A$1:$A$100;MATCH(G1;$B1:$B$100;0))
+from: http://www.excelformeln.de/formeln.html?welcher=24
 
 ### List to Table
 
