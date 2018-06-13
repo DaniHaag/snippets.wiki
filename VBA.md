@@ -92,6 +92,7 @@ from: http://www.excelformeln.de/formeln.html?welcher=24
 How to convert a list to a table
 
 <table><tr><td>
+
 | 1.1 | 
 | --- | 
 | 1.2 |  
