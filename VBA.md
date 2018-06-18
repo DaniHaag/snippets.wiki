@@ -88,6 +88,8 @@ If you have a text like a priority ("l", "m", "h") and want to give the a weight
 | --- | ---
 | `=INDEX(<viewMatrix>;MATCH(<searchText>;<searchMatrix>;0))` | viewMatrix is column for the values to be displayed; searchText is the value to search for; searchMatrix is the column for the text that matches the searchtext
 | `=INDEX($A$1:$A$100;MATCH(G1;$B1:$B$100;0))` | example shows values from column A if field G1 matches a value in column B exactly
+| `INDEX(<viewMatrix>;1;MATCH(<searchText>;<searchMatrix>;0));1;5;"")`  `INDEX($B$2:$D$2;1;MATCH(B3;Bb3:D3;0));1;5;"")` | changes for hlookup instead of vlookup
+| indes|
 from: http://www.excelformeln.de/formeln.html?welcher=24
 
 ### List to Table
