@@ -121,13 +121,64 @@ How to convert a list to a table
 * Basics
     * Reference another Cell by name (INDEX, INDIRECT, OFFSET) 
     * Count rows and Columns with rounddown and mod
-      
-* transform a list into a table (e.g. with 5 columns )
-  `=OFFSET($A$1;(ROW(A1)-1)*5+MOD(COLUMN(A1)-1;5);)`
-  will transform the list above to the table 
-* transform a table into a list (reverses the upper function)
-`==OFFSET($A$1,ROUNDDOWN((ROW(A1)-1)/5,0),MOD(ROW(A1)-1,5))`
-  will transform the table above to the list
+
+| Description | Function | notes |       
+| --- | --- | --- |       
+| list => table | `=OFFSET($A$1;(ROW(A1)-1)*5+MOD(COLUMN(A1)-1;5);)` | will transform the list above to the table (in this example with 5 columns ) |
+| table => list  | `=OFFSET($A$1,ROUNDDOWN((ROW(A1)-1)/5,0),MOD(ROW(A1)-1,5))` | will transform the table above to the list (reverses the upper function) |
+
+# autoincrement sub chapters in the format 1.1 
+
+|   | A   | B   |
+| --- | --- | --- |
+| 1 | 1	  | number 1 as Text
+| 2 | 1.1 | calculated
+| 3 | 1.2 | calculated
+| 4 | 2	  | number 2 entered as text
+| 5 | 2.1 | calculated
+| 6 |   3 | number 3 as number
+| 7 | 3.1 | 
+| 8 | 3.3 | manually entered value 
+| 9 | 3.4 | calculated (just continues with max +1)
+<details>
+<summary> 
+
+
+how to do this: 
+</summary>
+
+1. enter 1 in to A1
+2. enter 
+```excel
+=MAX(IFERROR(VALUE(IF(ISERROR(FIND(".",A1:A$1)),A1:A$1,0)),0))
+&"."&
+MAX(IFERROR(VALUE(IF(
+ISERROR(FIND(".",A1:A$1))+
+(VALUE((IF(ISERROR(FIND(".",A1:A$1)),-5,MID(A1:A$1,1,FIND(".",A1:A$1)-1))))<>MAX(IFERROR(VALUE(IF(ISERROR(FIND(".",A1:A$1)),A1:A$1,0)),0)))>0,0,MID(A1:A$1,FIND(".",A1:A$1)+1,20))),-3))+1
+```
+or in German
+
+```
+=MAX(WENNFEHLER(WERT(WENN(ISTFEHLER(FINDEN(".";A1:A$1));A1:A$1;0));0))
+&"."&
+MAX(WENNFEHLER(WERT(WENN(
+ISTFEHLER(FINDEN(".";A1:A$1))+
+(WERT((WENN(ISTFEHLER(FINDEN(".";A1:A$1));-5;TEIL(A1:A$1;1;FINDEN(".";A1:A$1)-1))))<>MAX(WENNFEHLER(WERT(WENN(ISTFEHLER(FINDEN(".";A1:A$1));A1:A$1;0));0)))>0;0;TEIL(A1:A$1;FINDEN(".";A1:A$1)+1;20)));-3))+1
+```
+3. use  `<ctrl>+<shift>+<enter>` to change it to a array function
+4. copy formula down (make sure to not overwrite the orignial field)
+5. manually change the values needed
+
+
+**how does it work**
+= max(f(x1), ..., f(xn)) &"."& Max( f(y1),...,f(yn) ) +1 
+
+with f(xi) = if "." in field(i) then use field(i) else use (0) because there is no counter yet => convert to number and replace error with 0
+
+with f(yi) = if "." in field(i) and value in front equals to  then use everything after "." => convert to number and replace error with 0 => add 1
+
+
+</details>
 
 ###  ArrayFunctions
 
