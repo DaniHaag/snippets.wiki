@@ -78,7 +78,10 @@ Private Sub Worksheet_SelectionChange(ByVal Target As Range)
         End With
         Set condition = ActiveSheet.Cells.FormatConditions(1)
     End If
-    condition.ModifyAppliesToRange Target.EntireRow
+    'Set targetRange = Union(Target.EntireRow, Target.EntireColumn) 'mark crosshair (row and column)
+    'Set targetRange = Target.EntireColumn 'mark column
+    Set targetRange = Target.EntireRow ' mark row
+    condition.ModifyAppliesToRange targetRange
 End Sub
 ```
 
