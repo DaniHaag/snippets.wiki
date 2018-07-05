@@ -56,12 +56,42 @@ End Function
 * worksheet function to mark the current row in a specific color
 ```VB.net
 Private Sub Worksheet_SelectionChange(ByVal Target As Range)
+    Dim condition, fc As FormatCondition
+    Const formula As String = "=7=7"
+    
+    For Each fc In ActiveSheet.Cells.FormatConditions
+        If fc.Formula1 = formula Then
+            If IsEmpty(condition) Then
+                Set condition = fc
+            Else
+                fc.Delete 'Delete values from copy paste
+            End If
+        End If
+    Next fc
+    
+    If IsEmpty(condition) Then
+        With Target.EntireRow.FormatConditions _
+         .Add(xlExpression, Formula1, formula)
+         With .Interior
+             .ColorIndex = 36
+         End With
+        End With
+        Set condition = ActiveSheet.Cells.FormatConditions(1)
+    End If
+    condition.ModifyAppliesToRange Target.EntireRow
+End Sub
+```
+
+<details>
+<summary> short version without conditional formatting</summary>
+
+```VB.net
+Private Sub Worksheet_SelectionChange(ByVal Target As Range)
     If Application.CutCopyMode = False Then
         ActiveSheet.Cells.Interior.ColorIndex = 0
         Target.EntireRow.Interior.ColorIndex = 36
     End If
 End Sub
-```
 
 * worksheet function to check if the reference is in bold
 ```VB.net
