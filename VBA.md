@@ -92,7 +92,8 @@ Private Sub Worksheet_SelectionChange(ByVal Target As Range)
         Target.EntireRow.Interior.ColorIndex = 36
     End If
 End Sub
-
+```
+</details>
 * worksheet function to check if the reference is in bold
 ```VB.net
 Function IsBold(rCell As Range)
