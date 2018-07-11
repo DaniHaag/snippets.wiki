@@ -98,6 +98,17 @@ End Sub
 ```
 </details>
 
+<details>
+<summary> pure conditional formatting 
+refreshes only on f9 or when entering data</summary>
+
+`
+=OR(ROW()=ROW(INDIRECT(CELL("address"))),COLUMN()=COLUMN(INDIRECT(CELL("address"))))
+`
+=ODER(ZEILE()=ZEILE(INDIREKT(ZELLE("adresse")));SPALTE()=SPALTE(INDIREKT(ZELLE("adresse"))))
+</details>
+
+
 * worksheet function to check if the reference is in bold
 ```VB.net
 Function IsBold(rCell As Range)
