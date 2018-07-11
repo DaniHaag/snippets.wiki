@@ -75,6 +75,9 @@ Private Sub Worksheet_SelectionChange(ByVal Target As Range)
          With .Interior
              .ColorIndex = 36
          End With
+         'With .Borders '#(xlEdgeBottom)
+         '   .LineStyle = xlContinuous
+         'End With
         End With
         Set condition = ActiveSheet.Cells.FormatConditions(1)
     End If
