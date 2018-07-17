@@ -42,6 +42,36 @@ function dbg(msg) {
     }
 }
 ```
+### aggregate data from paged requests (returning json arrays)
+```javascript
+// PROMISE BASED
+//fetchURL
+var asyncFunction = param => fetch("https://api.github.com/users/predixdev/repos?type=all&page=" + param)
+//variable part of the url
+var paramList = [1, 2, 3, 4, 5];
+Promise.all(paramList.map(asyncFunction)).then(values => {
+        console.log("responses", values);
+        return Promise.all(values.map((e, i, a) => e.json()))
+    }).then(realVal => Array().concat.apply([], realVal))
+    .then(concatVals => {
+        console.log("real result", JSON.stringify(concatVals.map((e) => e.name)))
+        // do someting with the data
+        return concatVals.map((e) => e.name)
+    });
+
+
+//ASYNC AWAIT VERSION
+//fetchURL
+var asyncFunction = e => fetch("https://api.github.com/users/predixdev/repos?type=all&page=" + e)
+//variable part of the url
+var paramList = [1, 2, 3, 4, 5];
+var responses = await Promise.all(paramList.map(asyncFunction));
+console.log(responses);
+var dataList = await Promise.all(responses.map(response => response.json()));
+var data = Array().concat.apply([], dataList);
+// do someting with the data
+data.map(e => e.name)
+```
 
 ### simple json templatimg. In this case it creates browser configurations for selenium grid
 ```javascript
