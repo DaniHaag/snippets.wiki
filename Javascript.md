@@ -14,6 +14,16 @@ div.textContent = unsafeText;
 var htmlEncodedString = div.innerHTML;
 ```
 
+### Array to Object
+```javascript
+//object Array to key value Object
+[{key:5, value :2 },{key:7, value :3 }]
+  .reduce((agg,el) => {let res = {}; agg[el.key]  = el.value;return agg},{})  // returns {5: 2, 7: 3}
+//object Array to single element Array
+[{key:5, value :2 },{key:7, value :3 }].map(element=>element.key)//returns [5, 7]
+[{key:5, value :2 },{key:7, value :3 }]
+  .reduce((acc,element)=>{acc.push(element.key);return acc},[])  //returns [5, 7]
+```
 ### wrap all postmessage calls on the window.
 ```javascript
 var win = window;
