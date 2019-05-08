@@ -20,18 +20,33 @@ var htmlEncodedString = div.innerHTML;
 //object Array to key value Object
 [{key:5, value :2 },{key:7, value :3 }]
   .reduce((agg,el) => {let res = {}; agg[el.key]  = el.value;return agg},{})  // returns {5: 2, 7: 3}
+[{key:5, value :2 },{key:7, value :3 }]
+  .reduce((agg,el) => {let res = {}; agg[el.key]  = el.value;return agg},{})  // returns {5: 2, 7: 3}
 
 //object Array to single element Array
+[{key:5, value :2 },{key:7, value :3 }].map(({key})=>key)        //returns [5, 7] using function destructuring
 [{key:5, value :2 },{key:7, value :3 }].map(element=>element.key)//returns [5, 7]
 [{key:5, value :2 },{key:7, value :3 }]
   .reduce((acc,element)=>{acc.push(element.key);return acc},[])  //returns [5, 7]
+[{key:5, value :2 },{key:7, value :3 }]
+  .reduce((acc,{key})=>{acc.push(key);return acc},[])  //returns [5, 7]
 
 //get all property names from Object 
 Object.keys( {5: 2, 7: 3} ) //returns [5, 7]
 
 //key value Object to Object Array
 Object.entries({5: 2, 7: 3})
-  .map(([key, value]) => {return {key: key, value: value} }) // returns "[{"key":"5","value":2},{"key":"7","value":3}]"
+  .map(([key, value]) => {return {key: key, value: value} }) // returns [{"key":"5","value":2},{"key":"7","value":3}]
+// Array of array in Array of objects
+[[5, 2],[ 7, 3]].map(([key,value])=> ({key: key, value: value})) // returns [{"key":"5","value":2},{"key":"7","value":3}]
+
+// Array of array in objects
+[[5, 2],[ 7, 3]].reduce((agg, [key,value])=> ({key: key, value: value}),{}) // returns [{"key":"5","value":2},{"key":"7","value":3}]
+
+// Array of arrays in key value object
+[["5", 2],[ "7", 3]].reduce((agg, [key,value]) => {agg[key]=value;return agg},{})
+
+
 ```
 ### wrap all postmessage calls on the window.
 ```javascript
