@@ -21,7 +21,7 @@ var htmlEncodedString = div.innerHTML;
 [{key:5, value :2 },{key:7, value :3 }]
   .reduce((agg,el) => {let res = {}; agg[el.key]  = el.value;return agg},{})  // returns {5: 2, 7: 3}
 [{key:5, value :2 },{key:7, value :3 }]
-  .reduce((agg,el) => {let res = {}; agg[el.key]  = el.value;return agg},{})  // returns {5: 2, 7: 3}
+  .reduce((agg,{key,value}) => {agg[key]=value;return agg},{})   // returns {5: 2, 7: 3}
 
 //object Array to single element Array
 [{key:5, value :2 },{key:7, value :3 }].map(({key})=>key)        //returns [5, 7] using function destructuring
