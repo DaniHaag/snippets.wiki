@@ -44,7 +44,7 @@ Object.entries({5: 2, 7: 3})
 [[5, 2],[ 7, 3]].reduce((agg, [key,value])=> ({key: key, value: value}),{}) // returns [{"key":"5","value":2},{"key":"7","value":3}]
 
 // Array of arrays in key value object
-[["5", 2],[ "7", 3]].reduce((agg, [key,value]) => {agg[key]=value;return agg},{})
+[["5", 2],[ "7", 3]].reduce((agg, [key,value]) => {agg[key]=value;return agg},{}) //returns {5: 2, 7: 3}
 
 
 ```
