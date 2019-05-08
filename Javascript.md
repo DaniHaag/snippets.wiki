@@ -43,6 +43,9 @@ Object.entries({5: 2, 7: 3})
 // Array of arrays in key value object
 [["5", 2],[ "7", 3]].reduce((agg, [key,value]) => {agg[key]=value;return agg},{}) //returns {5: 2, 7: 3}
 
+//destructuring with deep nesting 
+[{key:5, value :{el:2} },{key:7, value :{el:3} }]
+  .reduce((agg,{key: keyz,value: { el: value } } ) => {agg[keyz]=value;return agg},{})  //returns {5: 2, 7: 3}
 
 ```
 ### wrap all postmessage calls on the window.
