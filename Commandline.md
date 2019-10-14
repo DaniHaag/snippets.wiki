@@ -57,6 +57,8 @@ open a tcp port in powershell (returns if successful fails if not successfull)
 ```
 
 e.g. `(New-Object System.Net.Sockets.TcpClient).Connect("127.0.0.1", 80)`
+alternatively:
+Test-NetConnection google.com -Port 80
 
 wget alternative on powershell. (download a file to the local filesystem)
 
