@@ -245,9 +245,10 @@ AJS.$("#content .wiki-content a").filter(function (idx, el) {
 })
 ```
 
-h2. mobile hub 
+## mobile hub 
+
 ```javascript
-var script = document.createElement("script");script.setAttribute('src','https://rawgit.com/DaniHaag/snippets/master/js/src/main/js/mobile-alerts/webpage.js');document.head.appendChild(script);
+var script = document.createElement("script");script.setAttribute('src','https://cdn.jsdelivr.net/gh/DaniHaag/snippets@master/js/src/main/js/mobile-alerts/webpage.js');document.head.appendChild(script);
 ```
 
 
