@@ -33,7 +33,16 @@ for /f "delims=\" %i in ('dir /o:n /b *.pdf') do "C:\Program Files (x86)\Adobe\R
 ```cmd 
 for /l %i in (1,1,255) do echo off &&  ping -n 1 192.168.0.%i > null && echo  192.168.0.%i
 ```
-
+```powershell 
+    $port = 3389
+    1..255 | foreach { $IPS = "10.20.1.$_"
+    $Res = Test-NetConnection $IPS -Port $port
+        if ($Res.TcpTestSucceeded) 
+        {
+            Write-Host $Res.ComputerName port $port open $Res.TcpTestSucceeded
+        }
+    }
+```
 
 ### export smart card certificates in WIN7.
 
