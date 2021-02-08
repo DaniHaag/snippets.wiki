@@ -128,7 +128,7 @@ If you have a text like a priority ("l", "m", "h") and want to give the a weight
 
 | function | description
 | --- | ---
-| =IFERROR(HLOOKUP(A1; {"L","M","H";0,0.5,1};2;0);"") | in this function you check in cell a1 for the existence of the values l, m, or h. If one of these values is found it will return the defined numerical value 0,0.5 or 1. If it can not find the value it just returns an empty string.  
+| =IFERROR(HLOOKUP(A1; {"L","M","H";0,0.5,1};2;0);"") | in this function you check in cell a1 for the existence of the values l, m, or h. If one of these values is found it will return the defined numerical value 0,0.5 or 1. If it can not find the value it just returns an empty string.  Example in German '=WENNFEHLER(WVERWEIS(E13; {"L"."M"."H";0.0,5.1};2;0);"n/a")'
 | =IFERROR(HLOOKUP(A1; A2:C3;2;0);"")  | same as above but better suited for more dynamic lists
 
 ### lookup like vlookup for values left from search field
