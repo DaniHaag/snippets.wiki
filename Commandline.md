@@ -43,6 +43,10 @@ for /l %i in (1,1,255) do echo off &&  ping -n 1 192.168.0.%i > null && echo  19
         }
     }
 ```
+```bash
+for ip in 192.168.120.{1..254}; do (ping -c1 -W1 ${ip} > /dev/null && echo ${ip} &) done
+```
+
 
 ### export smart card certificates in WIN7.
 
